@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - Rendez-Vous Pro</title>
+    <meta name="description" content="Gérez vos rendez-vous et disponibilités">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">Rendez-Vous Pro</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Menu de navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="booking.html" class="nav-link">Réserver</a></li>
+                <li><a href="dashboard.html" class="nav-link nav-link-pro active">Tableau de bord</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <h1 class="dashboard-title">Tableau de bord</h1>
+            <p class="dashboard-subtitle">Gérez vos rendez-vous et disponibilités</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-content">
+        <div class="container">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalBookings">0</div>
+                        <div class="stat-label">Rendez-vous totaux</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="upcomingBookings">0</div>
+                        <div class="stat-label">À venir</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-warning">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="todayBookings">0</div>
+                        <div class="stat-label">Aujourd'hui</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-info">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="availableSlots">0</div>
+                        <div class="stat-label">Créneaux disponibles</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-button active" data-tab="appointments">Rendez-vous</button>
+                <button class="tab-button" data-tab="availability">Disponibilités</button>
+            </div>
+
+            <!-- Tab Content: Appointments -->
+            <div class="tab-content active" id="appointmentsTab">
+                <div class="dashboard-section">
+                    <div class="section-header-flex">
+                        <h2 class="section-title-small">Liste des rendez-vous</h2>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">Tous</button>
+                            <button class="filter-btn" data-filter="upcoming">À venir</button>
+                            <button class="filter-btn" data-filter="today">Aujourd'hui</button>
+                            <button class="filter-btn" data-filter="past">Passés</button>
+                        </div>
+                    </div>
+
+                    <div class="appointments-container">
+                        <div class="appointments-table-wrapper">
+                            <table class="appointments-table" id="appointmentsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Heure</th>
+                                        <th>Client</th>
+                                        <th>Service</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTableBody">
+                                    <!-- Les rendez-vous seront chargés ici -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="empty-state" id="emptyAppointments" style="display: none;">
+                            <div class="empty-icon">📅</div>
+                            <h3 class="empty-title">Aucun rendez-vous</h3>
+                            <p class="empty-description">Les rendez-vous réservés apparaîtront ici</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Availability -->
+            <div class="tab-content" id="availabilityTab">
+                <div class="dashboard-section">
+                    <div class="section-header-flex">
+                        <h2 class="section-title-small">Gérer vos disponibilités</h2>
+                        <button class="btn btn-primary" id="addSlotBtn">Ajouter un créneau</button>
+                    </div>
+
+                    <div class="availability-grid">
+                        <!-- Liste des créneaux disponibles -->
+                        <div class="slots-list-container">
+                            <h3 class="subsection-title">Créneaux disponibles</h3>
+                            <div class="slots-list" id="slotsList">
+                                <!-- Les créneaux seront chargés ici -->
+                            </div>
+                            
+                            <div class="empty-state" id="emptySlots" style="display: none;">
+                                <div class="empty-icon">⏰</div>
+                                <h3 class="empty-title">Aucun créneau disponible</h3>
+                                <p class="empty-description">Ajoutez des créneaux pour permettre les réservations</p>
+                            </div>
+                        </div>
+
+                        <!-- Formulaire d'ajout de créneau -->
+                        <div class="add-slot-form-container" id="addSlotFormContainer" style="display: none;">
+                            <h3 class="subsection-title">Ajouter un créneau</h3>
+                            <form class="add-slot-form" id="addSlotForm">
+                                <div class="form-group">
+                                    <label for="slotDate" class="form-label">Date *</label>
+                                    <input type="date" id="slotDate" class="form-input" required>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="slotStartTime" class="form-label">Heure de début *</label>
+                                        <input type="time" id="slotStartTime" class="form-input" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="slotEndTime" class="form-label">Heure de fin *</label>
+                                        <input type="time" id="slotEndTime" class="form-input" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="slotDuration" class="form-label">Durée des créneaux (minutes) *</label>
+                                    <select id="slotDuration" class="form-select" required>
+                                        <option value="30">30 minutes</option>
+                                        <option value="45">45 minutes</option>
+                                        <option value="60" selected>60 minutes</option>
+                                        <option value="90">90 minutes</option>
+                                        <option value="120">120 minutes</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" id="cancelSlotBtn">Annuler</button>
+                                    <button type="submit" class="btn btn-primary">Créer les créneaux</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de confirmation de suppression -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <h3 class="modal-title">Confirmer la suppression</h3>
+            <p class="modal-message" id="deleteModalMessage"></p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelDeleteBtn">Annuler</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de détails du rendez-vous -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="closeAppointmentModal" aria-label="Fermer">×</button>
+            <h3 class="modal-title">Détails du rendez-vous</h3>
+            <div class="appointment-details" id="appointmentDetails">
+                <!-- Les détails seront chargés ici -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◆</span>
+                        <span class="logo-text">Rendez-Vous Pro</span>
+                    </div>
+                    <p class="footer-description">
+                        Solution professionnelle de gestion de rendez-vous pour travailleurs indépendants.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="booking.html">Réserver</a></li>
+                        <li><a href="dashboard.html">Tableau de bord</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Informations</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Nous suivre</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn" class="social-link">in</a>
+                        <a href="#" aria-label="Twitter" class="social-link">𝕏</a>
+                        <a href="#" aria-label="Instagram" class="social-link">ig</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rendez-Vous Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

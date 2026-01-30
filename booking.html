@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réserver un rendez-vous - Rendez-Vous Pro</title>
+    <meta name="description" content="Réservez votre rendez-vous en ligne en quelques clics">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">Rendez-Vous Pro</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Menu de navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="booking.html" class="nav-link active">Réserver</a></li>
+                <li><a href="dashboard.html" class="nav-link nav-link-pro">Tableau de bord</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Réserver un rendez-vous</h1>
+            <p class="page-subtitle">Choisissez votre service et sélectionnez un créneau disponible</p>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-container">
+                <!-- Step Indicator -->
+                <div class="booking-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span class="step-label">Service</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span class="step-label">Date & Heure</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span class="step-label">Informations</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="4">
+                        <div class="step-circle">4</div>
+                        <span class="step-label">Confirmation</span>
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <div class="booking-form-container">
+                    <!-- Étape 1: Choix du service -->
+                    <div class="booking-step-content active" id="step1">
+                        <h2 class="booking-step-title">Sélectionnez un service</h2>
+                        <div class="service-selection" id="serviceSelection">
+                            <!-- Les services seront chargés ici dynamiquement -->
+                        </div>
+                        <div class="booking-actions">
+                            <button class="btn btn-primary" id="nextToDateBtn" disabled>Continuer</button>
+                        </div>
+                    </div>
+
+                    <!-- Étape 2: Choix de la date et de l'heure -->
+                    <div class="booking-step-content" id="step2">
+                        <h2 class="booking-step-title">Choisissez une date et une heure</h2>
+                        
+                        <div class="calendar-container">
+                            <!-- Calendrier -->
+                            <div class="calendar" id="calendar">
+                                <div class="calendar-header">
+                                    <button class="calendar-nav-btn" id="prevMonth" aria-label="Mois précédent">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="15 18 9 12 15 6"></polyline>
+                                        </svg>
+                                    </button>
+                                    <h3 class="calendar-month" id="currentMonth"></h3>
+                                    <button class="calendar-nav-btn" id="nextMonth" aria-label="Mois suivant">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg>
+                                    </button>
+                                </div>
+                                
+                                <div class="calendar-weekdays">
+                                    <div class="calendar-weekday">Lun</div>
+                                    <div class="calendar-weekday">Mar</div>
+                                    <div class="calendar-weekday">Mer</div>
+                                    <div class="calendar-weekday">Jeu</div>
+                                    <div class="calendar-weekday">Ven</div>
+                                    <div class="calendar-weekday">Sam</div>
+                                    <div class="calendar-weekday">Dim</div>
+                                </div>
+                                
+                                <div class="calendar-days" id="calendarDays">
+                                    <!-- Les jours seront générés dynamiquement -->
+                                </div>
+                            </div>
+
+                            <!-- Liste des créneaux horaires -->
+                            <div class="time-slots-container">
+                                <h4 class="time-slots-title" id="timeSlotsTitle">Sélectionnez d'abord une date</h4>
+                                <div class="time-slots" id="timeSlots">
+                                    <!-- Les créneaux seront affichés ici -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="booking-actions">
+                            <button class="btn btn-secondary" id="backToServiceBtn">Retour</button>
+                            <button class="btn btn-primary" id="nextToInfoBtn" disabled>Continuer</button>
+                        </div>
+                    </div>
+
+                    <!-- Étape 3: Informations client -->
+                    <div class="booking-step-content" id="step3">
+                        <h2 class="booking-step-title">Vos informations</h2>
+                        
+                        <div class="booking-summary">
+                            <h3 class="summary-title">Récapitulatif</h3>
+                            <div class="summary-item">
+                                <span class="summary-label">Service :</span>
+                                <span class="summary-value" id="summaryService"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Date :</span>
+                                <span class="summary-value" id="summaryDate"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Heure :</span>
+                                <span class="summary-value" id="summaryTime"></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Durée :</span>
+                                <span class="summary-value" id="summaryDuration"></span>
+                            </div>
+                            <div class="summary-item summary-price">
+                                <span class="summary-label">Prix :</span>
+                                <span class="summary-value" id="summaryPrice"></span>
+                            </div>
+                        </div>
+
+                        <form class="client-form" id="clientForm">
+                            <div class="form-group">
+                                <label for="clientName" class="form-label">Nom complet *</label>
+                                <input type="text" id="clientName" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="clientEmail" class="form-label">Email *</label>
+                                <input type="email" id="clientEmail" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="clientPhone" class="form-label">Téléphone *</label>
+                                <input type="tel" id="clientPhone" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="clientMessage" class="form-label">Message (optionnel)</label>
+                                <textarea id="clientMessage" class="form-textarea" rows="4" placeholder="Informations complémentaires..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="acceptTerms" required>
+                                    <span>J'accepte les conditions d'utilisation et la politique de confidentialité *</span>
+                                </label>
+                            </div>
+                        </form>
+
+                        <div class="booking-actions">
+                            <button class="btn btn-secondary" id="backToDateBtn">Retour</button>
+                            <button class="btn btn-primary" id="confirmBookingBtn">Confirmer le rendez-vous</button>
+                        </div>
+                    </div>
+
+                    <!-- Étape 4: Confirmation -->
+                    <div class="booking-step-content" id="step4">
+                        <div class="confirmation-container">
+                            <div class="confirmation-icon">✓</div>
+                            <h2 class="confirmation-title">Rendez-vous confirmé !</h2>
+                            <p class="confirmation-message">
+                                Votre rendez-vous a été enregistré avec succès. 
+                                Vous recevrez un email de confirmation à l'adresse indiquée.
+                            </p>
+                            
+                            <div class="confirmation-details">
+                                <h3 class="details-title">Détails de votre rendez-vous</h3>
+                                <div class="detail-item">
+                                    <span class="detail-label">Service :</span>
+                                    <span class="detail-value" id="confirmService"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Date :</span>
+                                    <span class="detail-value" id="confirmDate"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Heure :</span>
+                                    <span class="detail-value" id="confirmTime"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Durée :</span>
+                                    <span class="detail-value" id="confirmDuration"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Numéro de réservation :</span>
+                                    <span class="detail-value" id="confirmBookingId"></span>
+                                </div>
+                            </div>
+
+                            <div class="booking-actions">
+                                <a href="index.html" class="btn btn-secondary">Retour à l'accueil</a>
+                                <button class="btn btn-primary" id="newBookingBtn">Nouveau rendez-vous</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">◆</span>
+                        <span class="logo-text">Rendez-Vous Pro</span>
+                    </div>
+                    <p class="footer-description">
+                        Solution professionnelle de gestion de rendez-vous pour travailleurs indépendants.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Navigation</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="booking.html">Réserver</a></li>
+                        <li><a href="dashboard.html">Tableau de bord</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Informations</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Nous suivre</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="LinkedIn" class="social-link">in</a>
+                        <a href="#" aria-label="Twitter" class="social-link">𝕏</a>
+                        <a href="#" aria-label="Instagram" class="social-link">ig</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rendez-Vous Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
